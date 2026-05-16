@@ -1,4 +1,4 @@
-#include "Transaction.h"
+#include "transaction.h"
 
 Transaction::Transaction(){
     type=new char[1];

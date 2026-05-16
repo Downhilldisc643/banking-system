@@ -1,0 +1,106 @@
+#include "Account.h"
+
+Account::Account(int id, const char* ownerName, double balance): id(id){
+    if(ownerName==nullptr){
+        throw invalid_argument("Owner name cannot be null");
+    }
+    if(balance<0){
+        throw invalid_argument("Initial balance cannot be negative");
+    }
+    this->ownerName=new char[strlen(ownerName)+1];
+    strcpy(this->ownerName, ownerName);
+    this->balance=balance;
+    historyCapacity=4;
+    historyCount=0;
+    history=new Transaction[historyCapacity];
+}
+
+Account::Account(const Account& other): id(other.id){
+    ownerName=new char[strlen(other.ownerName)+1];
+    strcpy(ownerName, other.ownerName);
+    balance=other.balance;
+    historyCapacity=other.historyCapacity;
+    historyCount=other.historyCount;
+    history=new Transaction[historyCapacity];
+    for(int i=0; i<historyCount; i++){
+        history[i]=other.history[i];
+    }
+}
+
+Account& Account::operator=(const Account& other){
+    if(this==&other) return *this;
+    delete[] ownerName;
+    delete[] history;
+    ownerName=new char[strlen(other.ownerName)+1];
+    strcpy(ownerName, other.ownerName);
+    balance=other.balance;
+    historyCapacity=other.historyCapacity;
+    historyCount=other.historyCount;
+    history=new Transaction[historyCapacity];
+    for(int i=0; i<historyCount; i++){
+        history[i]=other.history[i];
+    }
+    return *this;
+}
+
+Account::~Account(){
+    delete[] ownerName;
+    delete[] history;
+}
+
+void Account::deposit(double amount){
+    if(amount<=0){
+        throw invalid_argument("Deposit amount must be positive");
+    }
+    balance+=amount;
+    addTransaction(Transaction("deposit", amount, "2026-05-16"));
+}
+
+void Account::withdraw(double amount){
+    if(amount<=0){
+        throw invalid_argument("Withdraw amount must be positive");
+    }
+    if(amount>balance){
+        throw out_of_range("Not enough funds");
+    }
+    balance-=amount;
+    addTransaction(Transaction("withdraw", amount, "2026-05-16"));
+}
+
+void Account::addTransaction(const Transaction& t){
+    if(historyCount>=historyCapacity){
+        int newCapacity=historyCapacity*2;
+        Transaction* newHistory=new Transaction[newCapacity];
+        for(int i=0; i<historyCount; i++){
+            newHistory[i]=history[i];
+        }
+        delete[] history;
+        history=newHistory;
+        historyCapacity=newCapacity;
+    }
+    history[historyCount]=t;
+    historyCount++;
+}
+
+int Account::getId() const{
+    return id;
+}
+
+const char* Account::getOwnerName() const{
+    return ownerName;
+}
+
+double Account::getBalance() const{
+    return balance;
+}
+
+int Account::getHistoryCount() const{
+    return historyCount;
+}
+
+const Transaction& Account::getTransaction(int index) const{
+    if(index<0||index>=historyCount){
+        throw out_of_range("Transaction index out of range");
+    }
+    return history[index];
+}
