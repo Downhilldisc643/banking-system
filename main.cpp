@@ -1,6 +1,7 @@
 #include <iostream>
 #include "savings_account.h"
 #include "checking_account.h"
+#include "bank.h"
 using namespace std;
 
 int main(){
@@ -46,5 +47,23 @@ int main(){
         cout<<"Account "<<accounts[i]->getId()<<" is type: "<<accounts[i]->getType()<<endl;
     }
 
+    cout<<"Bank operations: "<<endl;
+    Bank bank;
+    bank.addAccount(new SavingsAccount(10, "Alexander Nikolov", 2000.0, 0.04));
+    bank.addAccount(new CheckingAccount(20, "Elena Vrabcheva", 1500.0, 300.0, 3.0));
+
+    cout<<"Bank has "<<bank.getCount()<<" accounts"<<endl;
+
+    cout<<endl;
+    cout<<"Before transfer: "<<endl;
+    bank.findAccount(10)->printInfo();
+    bank.findAccount(20)->printInfo();
+    cout<<endl;
+
+    bank.transfer(10, 20, 500.0);
+
+    cout<<"After transfering 500 from ID10 to ID20: "<<endl;
+    bank.findAccount(10)->printInfo();
+    bank.findAccount(20)->printInfo();
     return 0;
 }
