@@ -65,3 +65,17 @@ void Bank::printAllAccounts() const{
 int Bank::getCount() const{
     return count;
 }
+
+void Bank::removeAccount(int id){
+    for(int i=0; i<count; i++){
+        if(accounts[i]->getId()==id){
+            delete accounts[i];
+            for(int j=i; j<count-1; j++){
+                accounts[j]=accounts[j+1];
+            }
+            count--;
+            return;
+        }
+    }
+    throw out_of_range("Account with this ID cannot be found");
+}

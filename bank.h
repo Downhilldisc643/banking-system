@@ -16,4 +16,5 @@ public:
     void transfer(int fromId, int toId, double amount);
     void printAllAccounts() const;
     int getCount() const;
+    void removeAccount(int id);
 };

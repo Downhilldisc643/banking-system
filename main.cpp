@@ -65,5 +65,11 @@ int main(){
     cout<<"After transfering 500 from ID10 to ID20: "<<endl;
     bank.findAccount(10)->printInfo();
     bank.findAccount(20)->printInfo();
+
+    cout<<endl;
+    cout<<"Removing account: "<<endl;
+    bank.removeAccount(10);
+    cout<<"Bank now has "<<bank.getCount()<<" accounts"<<endl;
+
     return 0;
 }
