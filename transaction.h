@@ -20,4 +20,5 @@ public:
     double getAmount() const;
     const char* getDate() const;
     void printInfo() const;
+    friend ostream& operator<<(ostream& out, const Transaction& t);
 };

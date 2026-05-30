@@ -56,3 +56,8 @@ const char* Transaction::getDate() const{
 void Transaction::printInfo() const{
     cout<<type<<" "<<amount<<" on: "<<date<<endl;
 }
+
+ostream& operator<<(ostream& out, const Transaction& t){
+    out<<t.type<<" "<<t.amount<<" on: "<<t.date;
+    return out;
+}
