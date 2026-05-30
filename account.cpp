@@ -137,3 +137,20 @@ void Account::printMonthlySummary() const{
     cout<<"  Withdrawals: "<<withdrawCount<<" (total: "<<totalWithdrawals<<")"<<endl;
     cout<<"  Current balance: "<<balance<<endl;
 }
+
+void Account::transactionsByType(const char* type) const{
+    if(type==nullptr){
+        throw invalid_argument("Type cannot be null");
+    }
+    cout<<type<<" transactions for account "<<id<<":"<<endl;
+    int found=0;
+    for(int i=0; i<historyCount; i++){
+        if(strcmp(history[i].getType(),type)==0){
+            history[i].printInfo();
+            found++;
+        }
+    }
+    if(found==0){
+        cout<<" No transactions found"<<endl;
+    }
+}

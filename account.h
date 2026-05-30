@@ -37,4 +37,5 @@ public:
     void setOwnerName(const char* newName);
 
     void printMonthlySummary() const;
+    void transactionsByType(const char* type) const;
 }; 

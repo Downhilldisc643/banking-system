@@ -37,7 +37,7 @@ int main(){
 
     cout<<"Transaction history for account: "<<s1.getId()<<endl;
     for(int i=0; i<s1.getHistoryCount(); i++){
-        s1.getTransaction(i).printInfo();
+        cout<<s1.getTransaction(i)<<endl;
     }
     cout<<endl;
 
@@ -79,6 +79,10 @@ int main(){
     cout<<endl;
     cout<<"Monthly summary: "<<endl;
     s1.printMonthlySummary();
-    
+
+    cout<<endl;
+    cout<<"Filter transactions: "<<endl;
+    s1.transactionsByType("deposit");
+    s1.transactionsByType("withdraw");
     return 0;
 }
