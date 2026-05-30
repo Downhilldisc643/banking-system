@@ -1,4 +1,4 @@
-#include "Account.h"
+#include "account.h"
 
 Account::Account(int id, const char* ownerName, double balance): id(id){
     if(ownerName==nullptr){
@@ -103,4 +103,13 @@ const Transaction& Account::getTransaction(int index) const{
         throw out_of_range("Transaction index out of range");
     }
     return history[index];
+}
+
+void Account::setOwnerName(const char* newName){
+    if(newName==nullptr){
+        throw invalid_argument("Owner name cannot be null");
+    }
+    delete[] ownerName;
+    ownerName=new char[strlen(newName)+1];
+    strcpy(ownerName, newName);
 }

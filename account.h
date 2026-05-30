@@ -33,4 +33,6 @@ public:
     virtual void printInfo() const=0;
     virtual const char* getType() const=0;
     virtual double calculateInterest() const=0;
+
+    void setOwnerName(const char* newName);
 }; 

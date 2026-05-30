@@ -71,5 +71,10 @@ int main(){
     bank.removeAccount(10);
     cout<<"Bank now has "<<bank.getCount()<<" accounts"<<endl;
 
+    cout<<endl;
+    cout<<"Update owner name: "<<endl;
+    s1.setOwnerName("Nikolaj Borisov");
+    s1.printInfo();
+
     return 0;
 }
