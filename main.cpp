@@ -76,5 +76,9 @@ int main(){
     s1.setOwnerName("Nikolaj Borisov");
     s1.printInfo();
 
+    cout<<endl;
+    cout<<"Monthly summary: "<<endl;
+    s1.printMonthlySummary();
+    
     return 0;
 }

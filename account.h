@@ -35,4 +35,6 @@ public:
     virtual double calculateInterest() const=0;
 
     void setOwnerName(const char* newName);
+
+    void printMonthlySummary() const;
 }; 

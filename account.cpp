@@ -113,3 +113,27 @@ void Account::setOwnerName(const char* newName){
     ownerName=new char[strlen(newName)+1];
     strcpy(ownerName, newName);
 }
+
+void Account::printMonthlySummary() const{
+    double totalDeposits=0;
+    double totalWithdrawals=0;
+    int depositCount=0;
+    int withdrawCount=0;
+
+    for(int i=0; i<historyCount; i++){
+        if(strcmp(history[i].getType(), "deposit")==0){
+            totalDeposits+=history[i].getAmount();
+            depositCount++;
+        }
+        else if(strcmp(history[i].getType(), "withdraw")==0){
+            totalWithdrawals+=history[i].getAmount();
+            withdrawCount++;
+        }
+    }
+
+    cout<<"Monthly summary for account "<<id<<":"<<endl;
+    cout<<"  Total transactions: "<<historyCount<<endl;
+    cout<<"  Deposits: "<<depositCount<<" (total: "<<totalDeposits<<")"<<endl;
+    cout<<"  Withdrawals: "<<withdrawCount<<" (total: "<<totalWithdrawals<<")"<<endl;
+    cout<<"  Current balance: "<<balance<<endl;
+}
