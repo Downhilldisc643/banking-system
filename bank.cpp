@@ -1,4 +1,6 @@
 #include "bank.h"
+#include "savings_account.h"
+#include "checking_account.h"
 
 Bank::Bank(){
     capacity=4;
@@ -78,4 +80,28 @@ void Bank::removeAccount(int id){
         }
     }
     throw out_of_range("Account with this ID cannot be found");
+}
+
+void Bank::saveToFile(const char* filename) const{
+    ofstream file(filename);
+    if(!file.is_open()){
+        throw runtime_error("Cannot open file");
+    }
+    for(int i=0; i<count; i++){
+        file<<accounts[i]->getType()<<" ";
+        file<<accounts[i]->getId()<<" ";
+        file<<accounts[i]->getOwnerName()<<" ";
+        file<<accounts[i]->getBalance();
+
+        if(strcmp(accounts[i]->getType(),"Savings")==0){
+            SavingsAccount* s=(SavingsAccount*)accounts[i];
+            file<<" "<<s->getInterestRate();
+        }
+        else if(strcmp(accounts[i]->getType(),"Checking")==0){
+            CheckingAccount* c=(CheckingAccount*)accounts[i];
+            file<<" "<<c->getOverdraftLimit()<<" "<<c->getMonthlyFee();
+        }
+        file<<endl;
+    }
+    file.close();
 }

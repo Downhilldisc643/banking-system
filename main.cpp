@@ -84,5 +84,11 @@ int main(){
     cout<<"Filter transactions: "<<endl;
     s1.transactionsByType("deposit");
     s1.transactionsByType("withdraw");
+
+    cout<<endl;
+    cout<<"Saving bank to file: "<<endl;
+    bank.addAccount(new SavingsAccount(10, "Alexander Nikolov", 1500.0, 0.04));
+    bank.saveToFile("bank_data.txt");
+    cout<<"Bank saved to bank_data.txt"<<endl;
     return 0;
 }
