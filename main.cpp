@@ -4,6 +4,109 @@
 #include "bank.h"
 using namespace std;
 
+void menu(Bank& bank){
+    int choice;
+    while(true){
+        cout<<endl;
+        cout<<"=== Menu ==="<<endl;
+        cout<<"(1) Add savings account"<<endl;
+        cout<<"(2) Add checking account"<<endl;
+        cout<<"(3) Deposit"<<endl;
+        cout<<"(4) Withdraw"<<endl;
+        cout<<"(5) Transfer"<<endl;
+        cout<<"(6) Show all accounts"<<endl;
+        cout<<"(7) Show transaction history"<<endl;
+        cout<<"(8) Save to file"<<endl;
+        cout<<"(9) Load from file"<<endl;
+        cout<<"(0) Exit"<<endl;
+        cout<<"Choice: ";
+        cin>>choice;
+
+        try{
+            if(choice==0){
+                break;
+            }
+            else if(choice==1){
+                int id;
+                char name[100];
+                double balance, rate;
+                cout<<"ID: "; cin>>id;
+                cout<<"Owner name (use '_' instead of space): "; cin>>name;
+                cout<<"Initial balance: "; cin>>balance;
+                cout<<"Interest rate: "; cin>>rate;
+                bank.addAccount(new SavingsAccount(id, name, balance, rate));
+                cout<<"Account added"<<endl;
+            }
+            else if(choice==2){
+                int id;
+                char name[100];
+                double balance, overdraft, fee;
+                cout<<"ID: "; cin>>id;
+                cout<<"Owner name (use '_' instead of space): "; cin>>name;
+                cout<<"Initial balance: "; cin>>balance;
+                cout<<"Overdraft limit: "; cin>>overdraft;
+                cout<<"Monthly fee: "; cin>>fee;
+                bank.addAccount(new CheckingAccount(id, name, balance, overdraft, fee));
+                cout<<"Account added"<<endl;
+            }
+            else if(choice==3){
+                int id;
+                double amount;
+                cout<<"Account ID: "; cin>>id;
+                cout<<"Amount: "; cin>>amount;
+                bank.findAccount(id)->deposit(amount);
+                cout<<"Deposit successful"<<endl;
+            }
+            else if(choice==4){
+                int id;
+                double amount;
+                cout<<"Account ID: "; cin>>id;
+                cout<<"Amount: "; cin>>amount;
+                bank.findAccount(id)->withdraw(amount);
+                cout<<"Withdraw successful"<<endl;
+            }
+            else if(choice==5){
+                int from, to;
+                double amount;
+                cout<<"From ID: "; cin>>from;
+                cout<<"To ID: "; cin>>to;
+                cout<<"Amount: "; cin>>amount;
+                bank.transfer(from, to, amount);
+                cout<<"Transfer successful"<<endl;
+            }
+            else if(choice==6){
+                bank.printAllAccounts();
+            }
+            else if(choice==7){
+                int id;
+                cout<<"Account ID: "; cin>>id;
+                Account* a=bank.findAccount(id);
+                for(int i=0; i<a->getHistoryCount(); i++){
+                    cout<<a->getTransaction(i)<<endl;
+                }
+            }
+            else if(choice==8){
+                char filename[100];
+                cout<<"Filename: "; cin>>filename;
+                bank.saveToFile(filename);
+                cout<<"Saved"<<endl;
+            }
+            else if(choice==9){
+                char filename[100];
+                cout<<"Filename: "; cin>>filename;
+                bank.loadFromFile(filename);
+                cout<<"Loaded"<<endl;
+            }
+            else{
+                cout<<"Invalid choice"<<endl;
+            }
+        }
+        catch(const exception& e){
+            cout<<"Error: "<<e.what()<<endl;
+        }
+    }
+}
+
 int main(){
     cout<<"=== Banking System ==="<< endl<<endl;
 
@@ -97,5 +200,9 @@ int main(){
     bank2.loadFromFile("bank_data.txt");
     cout<<"Loaded "<<bank2.getCount()<<" accounts"<<endl;
     bank2.printAllAccounts();
+
+    cout<<endl;
+    cout<<"Starting interactive menu: "<<endl;
+    menu(bank);
     return 0;
 }
