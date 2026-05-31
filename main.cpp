@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 #include "savings_account.h"
 #include "checking_account.h"
 #include "bank.h"
@@ -20,7 +21,15 @@ void menu(Bank& bank){
         cout<<"(9) Load from file"<<endl;
         cout<<"(0) Exit"<<endl;
         cout<<"Choice: ";
-        cin>>choice;
+        string input;
+        cin>>input;
+        try{
+            choice=stoi(input);
+        }
+        catch(const exception& e){
+            cout<<"Invalid choice, please enter a number"<<endl;
+            continue;
+        }
 
         try{
             if(choice==0){
