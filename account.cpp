@@ -1,4 +1,5 @@
 #include "account.h"
+#include <ctime>
 
 Account::Account(int id, const char* ownerName, double balance): id(id){
     if(ownerName==nullptr){
@@ -53,7 +54,8 @@ void Account::deposit(double amount){
         throw invalid_argument("Deposit amount must be positive");
     }
     balance+=amount;
-    addTransaction(Transaction("deposit", amount, "2026-05-16"));
+    time_t now=time(0);
+    addTransaction(Transaction("deposit", amount, ctime(&now)));
 }
 
 void Account::withdraw(double amount){
@@ -64,7 +66,8 @@ void Account::withdraw(double amount){
         throw out_of_range("Not enough funds");
     }
     balance-=amount;
-    addTransaction(Transaction("withdraw", amount, "2026-05-16"));
+    time_t now=time(0);
+    addTransaction(Transaction("withdraw", amount, ctime(&now)));
 }
 
 void Account::addTransaction(const Transaction& t){
