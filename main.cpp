@@ -11,9 +11,9 @@ int main(){
     SavingsAccount s1(1, "Boris Nikolov", 1000.0, 0.05);
     CheckingAccount c1(2, "Sofia Andreeva", 500.0, 200.0, 5.0);
 
-    s1.printInfo();
+    cout<<s1<<endl;
     cout<<endl;
-    c1.printInfo();
+    cout<<c1<<endl;
     cout<<endl;
 
     cout<<"Deposit and withdraw: "<<endl;
@@ -56,15 +56,15 @@ int main(){
 
     cout<<endl;
     cout<<"Before transfer: "<<endl;
-    bank.findAccount(10)->printInfo();
-    bank.findAccount(20)->printInfo();
+    cout<<*bank.findAccount(10)<<endl;
+    cout<<*bank.findAccount(20)<<endl;
     cout<<endl;
 
     bank.transfer(10, 20, 500.0);
 
     cout<<"After transfering 500 from ID10 to ID20: "<<endl;
-    bank.findAccount(10)->printInfo();
-    bank.findAccount(20)->printInfo();
+    cout<<*bank.findAccount(10)<<endl;
+    cout<<*bank.findAccount(20)<<endl;
 
     cout<<endl;
     cout<<"Removing account: "<<endl;
@@ -74,7 +74,7 @@ int main(){
     cout<<endl;
     cout<<"Update owner name: "<<endl;
     s1.setOwnerName("Nikolaj Borisov");
-    s1.printInfo();
+    cout<<s1<<endl;
 
     cout<<endl;
     cout<<"Monthly summary: "<<endl;

@@ -38,4 +38,5 @@ public:
 
     void printMonthlySummary() const;
     void transactionsByType(const char* type) const;
+    friend ostream& operator<<(ostream& out, const Account& a);
 }; 

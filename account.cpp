@@ -154,3 +154,10 @@ void Account::transactionsByType(const char* type) const{
         cout<<" No transactions found"<<endl;
     }
 }
+
+ostream& operator<<(ostream& out, const Account& a){
+    out<<a.getType()<<" Account ID: "<<a.id<<endl;
+    out<<"Owner: "<<a.ownerName<<endl;
+    out<<"Balance: "<<a.balance;
+    return out;
+}
