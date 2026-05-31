@@ -1,6 +1,7 @@
 #pragma once
 #include "account.h"
 #include <fstream>
+#include <sstream>
 
 class Bank{
 private:
@@ -19,4 +20,5 @@ public:
     int getCount() const;
     void removeAccount(int id);
     void saveToFile(const char* filename) const;
+    void loadFromFile(const char* filename);
 };

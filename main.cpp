@@ -90,5 +90,12 @@ int main(){
     bank.addAccount(new SavingsAccount(10, "Alexander Nikolov", 1500.0, 0.04));
     bank.saveToFile("bank_data.txt");
     cout<<"Bank saved to bank_data.txt"<<endl;
+
+    cout<<endl;
+    cout<<"Loading bank from file: "<<endl;
+    Bank bank2;
+    bank2.loadFromFile("bank_data.txt");
+    cout<<"Loaded "<<bank2.getCount()<<" accounts"<<endl;
+    bank2.printAllAccounts();
     return 0;
 }

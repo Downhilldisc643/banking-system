@@ -90,7 +90,16 @@ void Bank::saveToFile(const char* filename) const{
     for(int i=0; i<count; i++){
         file<<accounts[i]->getType()<<" ";
         file<<accounts[i]->getId()<<" ";
-        file<<accounts[i]->getOwnerName()<<" ";
+        const char* name=accounts[i]->getOwnerName();
+        for(int j=0; name[j]!='\0'; j++){
+            if(name[j]==' '){
+                file<<'_';
+            }
+            else{
+                file<<name[j];
+            }
+        }
+        file<<" ";
         file<<accounts[i]->getBalance();
 
         if(strcmp(accounts[i]->getType(),"Savings")==0){
@@ -102,6 +111,41 @@ void Bank::saveToFile(const char* filename) const{
             file<<" "<<c->getOverdraftLimit()<<" "<<c->getMonthlyFee();
         }
         file<<endl;
+    }
+    file.close();
+}
+
+void Bank::loadFromFile(const char* filename){
+    ifstream file(filename);
+    if(!file.is_open()){
+        throw runtime_error("Cannot open file");
+    }
+    string line;
+    while(getline(file, line)){
+        istringstream iss(line);
+        string type;
+        int id;
+        string ownerName;
+        double balance;
+
+        iss>>type>>id>>ownerName>>balance;
+        for(int j=0; j<(int)ownerName.length(); j++){
+            if(ownerName[j]=='_'){
+                ownerName[j]=' ';
+            }
+        }
+
+        if(type=="Savings"){
+            double interestRate;
+            iss>>interestRate;
+            addAccount(new SavingsAccount(id, ownerName.c_str(), balance, interestRate));
+        }
+        else if(type=="Checking"){
+            double overdraftLimit;
+            double monthlyFee;
+            iss>>overdraftLimit>>monthlyFee;
+            addAccount(new CheckingAccount(id, ownerName.c_str(), balance, overdraftLimit, monthlyFee));
+        }
     }
     file.close();
 }
